@@ -33,6 +33,7 @@ dependencies = [
     "pytesseract>=0.3.10",
     "pdf2image>=1.17.0",
     "pillow>=12.3.0",
+    "mcp>=2.3.0",
 ]
 
 [project.optional-dependencies]
@@ -48,6 +49,8 @@ dev = [
 [project.scripts]
 codebridge = "codebridge.cli:main"
 cb = "codebridge.cli:main"
+cbm = "codebridge.cbm_cli:main"
+codebridge-mcp = "codebridge.mcp_server:main"
 codebridge-server = "codebridge.main:run"
 
 [project.urls]

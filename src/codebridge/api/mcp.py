@@ -13,15 +13,16 @@ import json
 import logging
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from codebridge.providers.nvidia import NvidiaProvider, get_provider
 from codebridge.routing.router import resolve_model
+from codebridge.security.auth import validate_local_token
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(validate_local_token)])
 
 
 @router.get("/mcp/sse")

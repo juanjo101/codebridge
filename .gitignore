@@ -4,6 +4,20 @@
 .cbm_history.json
 .cbm_project_map.txt
 
+# Media & generated outputs - NEVER commit
+media/
+outputs/
+series_projects/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+
 # Virtual environments
 .venv/
 venv/

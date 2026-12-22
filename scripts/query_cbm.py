@@ -16,16 +16,26 @@ def query_codebridge(prompt: str, model: str = None) -> str:
     if not token_file.exists():
         token_file = Path.home() / ".codebridge_token"
     
-    token = token_file.read_text().strip() if token_file.exists() else "FP48A58AloNP9QcOjA0csi3awTg1zT_LaLAha2DqCKM"
+    import os
+    token = os.environ.get("CODEBRIDGE_LOCAL_TOKEN", "").strip()
+    if not token and token_file.exists():
+        token = token_file.read_text().strip()
+    if not token:
+        raise RuntimeError(
+            "No se encontró token local de CodeBridge. "
+            "Configura CODEBRIDGE_LOCAL_TOKEN o genera .codebridge_token."
+        )
     
     HISTORY_FILE = Path.cwd() / ".cbm_history.json"
     
-    # Load history
+    # Load history (bounded to last 20 messages to limit context exposure)
     history = []
     if HISTORY_FILE.exists():
         try:
             with open(HISTORY_FILE, "r") as f:
-                history = json.load(f)
+                loaded = json.load(f)
+                if isinstance(loaded, list):
+                    history = loaded[-20:]
         except Exception:
             pass
 

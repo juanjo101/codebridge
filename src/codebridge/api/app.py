@@ -17,6 +17,7 @@ from codebridge.api.documents import router as documents_router
 from codebridge.api.health import router as health_router
 from codebridge.api.images import router as images_router
 from codebridge.api.mcp import router as mcp_router
+from codebridge.api.media import router as media_router
 from codebridge.api.models import router as models_router
 from codebridge.api.responses import router as responses_router
 from codebridge.api.usage import router as usage_router
@@ -129,6 +130,7 @@ def create_app() -> FastAPI:
     app.include_router(documents_router)
     app.include_router(models_router)
     app.include_router(images_router)
+    app.include_router(media_router)
     app.include_router(health_router)
     app.include_router(diag_router)
     app.include_router(usage_router)
